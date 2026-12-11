@@ -75,8 +75,8 @@ export async function find(slug, opt) {
     const start = Math.max(0, first.t - 0.12), end = Math.min(p.duration, last.e + 0.35);
     return { id: "c" + String(i + 1).padStart(2, "0"), ...c, start: +start.toFixed(2), end: +end.toFixed(2), length: +(end - start).toFixed(1) };
   }).filter((c) => c.length >= 8);
-  // the model sometimes nests a short clip inside a longer one: flag it so the pick is a conscious choice
-  clips.forEach((c) => { const o = clips.filter((d) => d !== c && d.start < c.end && c.start < d.end).map((d) => d.id); if (o.length) c.overlaps = o; });
+  // the model sometimes nests a short clip inside a longer one: flag real overlaps (>1.5 s, not edge padding)
+  clips.forEach((c) => { const o = clips.filter((d) => d !== c && Math.min(c.end, d.end) - Math.max(c.start, d.start) > 1.5).map((d) => d.id); if (o.length) c.overlaps = o; });
 
   writeJSON(path.join(p.dir, "candidates.json"), { model: r.model, via: r.via, created: new Date().toISOString(), seconds: +((Date.now() - t0) / 1000).toFixed(1), usage: r.usage, clips });
   fs.writeFileSync(path.join(p.dir, "candidates.md"), md(p, clips, pages));

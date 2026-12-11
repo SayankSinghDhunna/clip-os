@@ -3,7 +3,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { applyFixes, chunkCaptions } from "../src/build.mjs";
+import { applyFixes, chunkCaptions, words2 } from "../src/build.mjs";
 import { howMany, readPicks } from "../src/find.mjs";
 import { lines } from "../src/ingest.mjs";
 import { fixDrift, parseArgs, slugify } from "../src/lib.mjs";
@@ -26,6 +26,9 @@ test("chunkCaptions: max 3 words / 16 chars, breaks on punctuation", () => {
 test("applyFixes: multi-word mishears, keeps punctuation, empty drops", () => {
   const out = applyFixes(W("I use chat GBT, um daily"), [["chat GBT", "ChatGPT"], ["um", ""]]);
   assert.deepEqual(out.map((x) => x.w), ["I", "use", "ChatGPT,", "daily"]);
+  const two = applyFixes(W("koibe aisa"), [["koibe aisa", "koi bhi aisa"]]);
+  assert.deepEqual(two.map((x) => x.w), ["koi", "bhi", "aisa"]);
+  assert.ok(two[0].t < two[1].t && two[1].t < two[2].t);
 });
 
 test("fixDrift moves a word that starts inside a silence to its end", () => {
@@ -48,4 +51,8 @@ test("readPicks reads ticks and edited hook text", () => {
 test("parseArgs and slugify", () => {
   assert.deepEqual(parseArgs(["ep", "--ids", "c01,c02", "--fast"]), { pos: ["ep"], opt: { ids: "c01,c02", fast: true } });
   assert.equal(slugify("My Episode #12 (final).mp4"), "my-episode-12-final-mp4");
+});
+
+test("words2 splits highlight phrases into matchable words", () => {
+  assert.deepEqual(words2(["3 seconds", "Seconds!", "system"]), ["3", "seconds", "system"]);
 });

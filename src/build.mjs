@@ -33,6 +33,8 @@ export const LOOKS = {
 const TONE_LOOK = { serious: "mono", story: "mono", opinion: "quote", hype: "clean", "screen-demo": "clean" };
 
 const norm = (w) => w.toLowerCase().replace(/[^a-z0-9%+~<]/g, "");
+// Claude sometimes returns a phrase ("3 seconds") where we match single words: split, normalise, dedupe
+export const words2 = (list) => [...new Set((list || []).flatMap((h) => String(h).split(/\s+/)).map(norm).filter(Boolean))];
 
 export async function build(slug, opt) {
   if (!slug) throw new Error("usage: clipos build <slug> [--ids c01,c04] [--template clean|mono|quote|tone] [--layout square|full] [--fast]");
@@ -77,7 +79,7 @@ export async function build(slug, opt) {
     }
     words = words.filter((w) => w.t < D).map((w) => ({ ...w, t: Math.max(0, w.t) }));
     words = applyFixes(words, fixes);
-    const capHi = (c.caption_keywords || []).map(norm).filter(Boolean);
+    const capHi = words2(c.caption_keywords);
     const caps = opt.nocaps ? [] : chunkCaptions(words.filter((x) => x.w.length <= 18 && !/(.{2,4})\1{3,}/.test(x.w)), D, capHi);
 
     // 2. camera shots inside the clip (ffmpeg scene cuts), each with a face-centred crop
@@ -102,7 +104,7 @@ export async function build(slug, opt) {
       id: reelId, title: `${p.kicker || p.slug}: ${c.title}`, ...(p.label ? { label: p.label } : {}),
       ...(lay.layout === "square" ? { layout: "square" } : {}),
       sources: { ep: path.relative(p.dir, src) }, segments: segs, wordCaps: caps,
-      hook: { ...(p.kicker ? { kicker: p.kicker } : {}), text: c.on_screen_hook, hi: (c.hook_highlight || []).map(norm),
+      hook: { ...(p.kicker ? { kicker: p.kicker } : {}), text: c.on_screen_hook, hi: words2(c.hook_highlight),
         until: lay.hookStays || opt.nocaps ? D + 1 : Math.min(3.2, D), size: panel && lay.hookStays ? 72 : lay.hookSize, ...(panel ? { panel: true } : {}) },
       chips: [], style: { ...BASE, ...lay.style, ...look.style }, capChars: 16,
       clipos: { candidate: id, look: lookName, layout: lay.layout, tone: c.tone, start: a, end: b, score: c.score, hook_formula: c.hook_formula },
@@ -127,7 +129,13 @@ export function applyFixes(words, fixes) {
     for (let i = 0; i < out.length; i++) {
       if (pat.every((k, j) => out[i + j] && key(out[i + j].w) === k)) {
         const last = out[i + pat.length - 1], punct = (last.w.match(/[.,?!]+$/) || [""])[0];
-        if (to) res.push({ ...out[i], w: to + (/[.,?!]$/.test(to) ? "" : punct), e: last.e });
+        if (to) {
+          // a multi-word replacement keeps one caption word per word, spread over the span (by length)
+          const ws = (to + (/[.,?!]$/.test(to) ? "" : punct)).split(/\s+/), t0 = out[i].t, span = last.e - t0;
+          const lens = ws.map((w) => w.length + 1), tot = lens.reduce((a, b) => a + b, 0);
+          let acc = 0;
+          ws.forEach((w, j) => { const t = t0 + (span * acc) / tot; acc += lens[j]; res.push({ ...out[i], w, t: +t.toFixed(3), e: +(t0 + (span * acc) / tot).toFixed(3) }); });
+        }
         i += pat.length - 1;
       } else res.push(out[i]);
     }

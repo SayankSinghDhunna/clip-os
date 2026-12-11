@@ -15,4 +15,5 @@ First public release.
 - `clipos render`: HyperFrames render, one at a time, draft/standard/high.
 - `clipos hinglish`: Roman-script Hinglish captions from Whisper's Hindi sentence timings.
 - `clipos doctor` and `install.sh`.
+- Caption fixes (`fixes.json`) can replace one word with several; highlight phrases from `find` are split into words.
 - Claude Code plugin: `clip` skill ("clip this video"), `/clip-os:clip`, `/clip-os:setup`, `/clip-os:doctor`, `/clip-os:status`.

@@ -7,15 +7,19 @@
 A Claude Code plugin. Say *"clip this video"* and it transcribes your video, has Claude find the moments that stand on
 their own, lets you pick, then builds and renders vertical reels with word-by-word captions, a hook card and a face-centred crop.
 
-<!-- HERO: docs/media/hero.gif (a long recording turned into 3 reels) goes here -->
+<p align="center"><img src="docs/media/hero.gif" width="100%" alt="A 71-second phone recording turned into three captioned vertical reels"></p>
+
+<p align="center"><sub>A 71-second phone recording of me, turned into 3 reels: Claude found the moments in 9 s, <code>--template tone</code> picked each look.</sub></p>
 
 ## The looks
 
-<!-- GALLERY: docs/media/look-clean.gif, look-mono.gif, look-quote.gif, look-tone.gif -->
+<p align="center"><img src="docs/media/looks.gif" width="90%" alt="The same clip in the clean, mono and quote looks"></p>
+
+The same clip, three looks:
 
 | `clean` | `mono` | `quote` | `tone` |
 |---|---|---|---|
-| Yellow word-pop captions, a punch-in and whoosh on every cut | Black and white, key words underlined, quiet. For serious or honest clips | The hook on a colour block, captions in that colour. For strong opinions | Picks one of the three per clip, from the tone Claude tagged |
+| Yellow word-pop captions, a punch-in and whoosh on every cut | Black and white, key words underlined, quiet. For serious or honest clips | The hook on a colour block, captions in that colour. For strong opinions | Picks one of the three per clip, from the tone Claude tagged (the hero above) |
 
 ## The problem
 

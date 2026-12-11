@@ -1,0 +1,10 @@
+{
+  "name": "clip-os",
+  "description": "One long video in, captioned 9:16 reels out: Claude finds the moments, you pick, it builds and renders. Runs on your Claude subscription.",
+  "version": "0.1.0",
+  "author": { "name": "Sayank Singh Dhunna", "url": "https://github.com/SayankSinghDhunna" },
+  "homepage": "https://github.com/SayankSinghDhunna/clip-os",
+  "repository": "https://github.com/SayankSinghDhunna/clip-os",
+  "license": "MIT",
+  "keywords": ["video", "shorts", "reels", "captions", "clipping", "podcast", "whisper"]
+}

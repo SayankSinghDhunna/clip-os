@@ -1,0 +1,3 @@
+# Face crop (engine/facex.py, engine/facex_yunet.py). install.sh puts these in ~/.cache/clipos/venv
+opencv-python-headless>=4.9
+numpy>=1.26

@@ -1,0 +1,15 @@
+name: Feature or new look
+description: A new look, layout, language or step you'd like
+labels: [enhancement]
+body:
+  - type: textarea
+    id: want
+    attributes:
+      label: What would you like
+      description: If it's a look, link an example reel and say what makes it work.
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes:
+      label: What are you clipping
+      description: The kind of video (podcast, talk, stream, course) and where the clips go.

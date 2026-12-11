@@ -1,0 +1,15 @@
+node_modules/
+.env
+.DS_Store
+__pycache__/
+*.pyc
+# your projects live in ~/clipos, but just in case one is made here:
+projects/
+*.mp4
+*.mov
+*.MOV
+*.mkv
+*.webm
+*.m4a
+*.log
+!docs/media/*.mp4

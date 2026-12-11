@@ -1,0 +1,34 @@
+name: Bug report
+description: Something in ingest, find, build or render didn't work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The command you ran and what you expected.
+      placeholder: "clipos build my-episode --template mono  ->  ..."
+    validations: { required: true }
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `clipos doctor`
+      render: text
+    validations: { required: true }
+  - type: textarea
+    id: log
+    attributes:
+      label: Error output
+      description: The last lines of the terminal, or reels/<id>/check.log / render.log for render failures. Remove any file paths you'd rather not share.
+      render: text
+  - type: input
+    id: video
+    attributes:
+      label: Source video
+      description: Length, resolution and orientation (e.g. 22 min, 1920x1080, landscape). Please don't attach the video.
+  - type: dropdown
+    id: os
+    attributes:
+      label: OS
+      options: [macOS (Apple silicon), macOS (Intel), Linux, Windows (WSL), Other]
+    validations: { required: true }
